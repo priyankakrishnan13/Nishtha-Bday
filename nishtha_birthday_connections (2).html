@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Nishtha 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      background: #faf9f6;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem 5rem;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 6vw, 30px);
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: clamp(13px, 3.5vw, 15px);
+      color: #666;
+    }
+
+    .instructions {
+      font-size: clamp(12px, 3vw, 13px);
+      color: #999;
+      margin-top: 5px;
+    }
+
+    #solved-area { margin-bottom: 8px; }
+
+    .solved-row {
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      animation: reveal 0.4s ease;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .solved-label {
+      font-size: clamp(10px, 2.5vw, 11px);
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .solved-words {
+      font-size: clamp(13px, 3.5vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    .tile {
+      background: #efefef;
+      border: none;
+      border-radius: 8px;
+      height: clamp(62px, 18vw, 76px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Karla', sans-serif;
+      font-size: clamp(10px, 2.6vw, 13px);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      cursor: pointer;
+      padding: 4px 3px;
+      line-height: 1.25;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: background 0.12s, transform 0.1s;
+    }
+
+    .tile:active { background: #ddd; }
+
+    .tile.selected {
+      background: #3a3a3a;
+      color: #fff;
+      transform: scale(1.04);
+    }
+
+    .tile.shake { animation: shake 0.4s ease; }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .tile.pop { animation: pop 0.28s ease; }
+
+    @keyframes pop {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.1); }
+      100% { transform: scale(1.04); }
+    }
+
+    .msg {
+      text-align: center;
+      font-size: clamp(13px, 3.5vw, 14px);
+      font-weight: 700;
+      color: #555;
+      min-height: 20px;
+      margin-bottom: 8px;
+    }
+
+    .mistakes-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(12px, 3vw, 13px);
+      color: #888;
+      margin-bottom: 1rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #B45309;
+      transition: opacity 0.3s;
+      flex-shrink: 0;
+    }
+
+    .dot.used { opacity: 0.18; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: 'Karla', sans-serif;
+      font-size: clamp(13px, 3.5vw, 14px);
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      min-height: 44px;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.15s, transform 0.1s, background 0.15s;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #ccc;
+      color: #1a1a1a;
+    }
+
+    .btn-primary {
+      background: #1a1a1a;
+      border: 1.5px solid #1a1a1a;
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .win-screen {
+      text-align: center;
+      padding: 2rem 1rem 1rem;
+      animation: reveal 0.6s ease;
+    }
+
+    .win-screen h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 7vw, 32px);
+      color: #1a1a1a;
+      margin-bottom: 10px;
+    }
+
+    .win-screen p {
+      font-size: clamp(14px, 4vw, 16px);
+      color: #666;
+    }
+
+    .confetti-row {
+      font-size: clamp(26px, 8vw, 34px);
+      letter-spacing: 6px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="title">Connections</div>
+    <div class="subtitle">A birthday edition — made with love 🎂</div>
+    <div class="instructions">Group four words that share something in common</div>
+  </div>
+
+  <div id="solved-area"></div>
+  <div id="grid"></div>
+  <div class="msg" id="msg"></div>
+
+  <div class="mistakes-row">
+    <span>Mistakes remaining:</span>
+    <div class="dot" id="d0"></div>
+    <div class="dot" id="d1"></div>
+    <div class="dot" id="d2"></div>
+    <div class="dot" id="d3"></div>
+  </div>
+
+  <div class="btn-row" id="btn-row">
+    <button class="btn btn-outline" id="btn-shuffle">Shuffle</button>
+    <button class="btn btn-outline" id="btn-deselect" disabled>Deselect all</button>
+    <button class="btn btn-primary" id="btn-submit" disabled>Submit</button>
+  </div>
+</div>
+
+<script>
+  var GROUPS = [
+    {
+      category: "From everyone at Spring! 🎉",
+      color: "#6741D9",
+      textColor: "#fff",
+      words: ["HAPPY", "BIRTHDAY", "TO", "YOU"]
+    },
+    {
+      category: "Emotional support beverages",
+      color: "#2D9D78",
+      textColor: "#fff",
+      words: ["CHAI", "MATCHA", "DIET COKE", "NIMBU PANI"]
+    },
+    {
+      category: "Speed of speech",
+      color: "#1A6FB5",
+      textColor: "#fff",
+      words: ["FAST", "QUICK", "RAPID", "RUSHED"]
+    },
+    {
+      category: "Food surveillance",
+      color: "#C4943A",
+      textColor: "#fff",
+      words: ["AUNTY", "NEIGHBOR", "FOOD", "KITCHEN"]
+    }
+  ];
+
+  var allWords = [];
+  for (var i = 0; i < GROUPS.length; i++) {
+    for (var j = 0; j < GROUPS[i].words.length; j++) {
+      allWords.push(GROUPS[i].words[j]);
+    }
+  }
+
+  var order = shuffle(allWords.slice());
+  var selected = [];
+  var mistakes = 0;
+  var solved = [];
+  var gameOver = false;
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function render() {
+    var grid = document.getElementById('grid');
+    grid.innerHTML = '';
+    for (var i = 0; i < order.length; i++) {
+      (function(word) {
+        var tile = document.createElement('div');
+        tile.className = 'tile' + (selected.indexOf(word) !== -1 ? ' selected' : '');
+        tile.textContent = word;
+        tile.setAttribute('data-word', word);
+        tile.addEventListener('click', function() { toggleSelect(word); });
+        grid.appendChild(tile);
+      })(order[i]);
+    }
+    document.getElementById('btn-deselect').disabled = selected.length === 0;
+    document.getElementById('btn-submit').disabled = selected.length !== 4;
+  }
+
+  function toggleSelect(word) {
+    if (gameOver) return;
+    var idx = selected.indexOf(word);
+    if (idx !== -1) {
+      selected.splice(idx, 1);
+    } else {
+      if (selected.length >= 4) return;
+      selected.push(word);
+    }
+    render();
+  }
+
+  function setMsg(text, duration) {
+    var el = document.getElementById('msg');
+    el.textContent = text;
+    if (duration) {
+      setTimeout(function() { if (el.textContent === text) el.textContent = ''; }, duration);
+    }
+  }
+
+  function arraysMatch(a, b) {
+    if (a.length !== b.length) return false;
+    var sa = a.slice().sort();
+    var sb = b.slice().sort();
+    for (var i = 0; i < sa.length; i++) { if (sa[i] !== sb[i]) return false; }
+    return true;
+  }
+
+  function checkSubmit() {
+    if (selected.length !== 4 || gameOver) return;
+
+    var group = null;
+    for (var i = 0; i < GROUPS.length; i++) {
+      if (solved.indexOf(GROUPS[i]) === -1 && arraysMatch(GROUPS[i].words, selected)) {
+        group = GROUPS[i];
+        break;
+      }
+    }
+
+    if (group) {
+      solved.push(group);
+      var newOrder = [];
+      for (var i = 0; i < order.length; i++) {
+        if (group.words.indexOf(order[i]) === -1) newOrder.push(order[i]);
+      }
+      order = newOrder;
+      selected = [];
+
+      var row = document.createElement('div');
+      row.className = 'solved-row';
+      row.style.background = group.color;
+      row.style.color = group.textColor;
+      row.innerHTML = '<div class="solved-label">' + group.category + '</div><div class="solved-words">' + group.words.join(' · ') + '</div>';
+      document.getElementById('solved-area').appendChild(row);
+
+      if (solved.length === GROUPS.length) {
+        setTimeout(showWin, 700);
+      } else {
+        setMsg('Correct! 🎯', 2000);
+      }
+    } else {
+      var oneAway = false;
+      for (var i = 0; i < GROUPS.length; i++) {
+        if (solved.indexOf(GROUPS[i]) !== -1) continue;
+        var overlap = 0;
+        for (var j = 0; j < selected.length; j++) {
+          if (GROUPS[i].words.indexOf(selected[j]) !== -1) overlap++;
+        }
+        if (overlap === 3) { oneAway = true; break; }
+      }
+
+      mistakes++;
+      document.getElementById('d' + (mistakes - 1)).classList.add('used');
+
+      var tiles = document.querySelectorAll('.tile.selected');
+      for (var i = 0; i < tiles.length; i++) {
+        (function(t) {
+          t.classList.add('shake');
+          setTimeout(function() { t.classList.remove('shake'); }, 400);
+        })(tiles[i]);
+      }
+
+      setMsg(oneAway ? 'One away... 👀' : 'Not quite!', 2000);
+      selected = [];
+      if (mistakes >= 4) setTimeout(showLoss, 600);
+    }
+    render();
+  }
+
+  function showWin() {
+    gameOver = true;
+    var grid = document.getElementById('grid');
+    if (grid) grid.style.display = 'none';
+    var btnRow = document.getElementById('btn-row');
+    if (btnRow) btnRow.style.display = 'none';
+    document.getElementById('msg').textContent = '';
+    var mr = document.querySelector('.mistakes-row');
+    if (mr) mr.style.display = 'none';
+
+    var win = document.createElement('div');
+    win.className = 'win-screen';
+    win.innerHTML = '<div class="confetti-row">🎉🎂🎊</div><h2>Happy Birthday, Nishtha!</h2><p>With love from everyone at Spring ✨</p>';
+    document.querySelector('.wrap').appendChild(win);
+  }
+
+  function showLoss() {
+    gameOver = true;
+    setMsg('Here are the answers!', 0);
+    order = [];
+    for (var i = 0; i < GROUPS.length; i++) {
+      if (solved.indexOf(GROUPS[i]) !== -1) continue;
+      solved.push(GROUPS[i]);
+      var row = document.createElement('div');
+      row.className = 'solved-row';
+      row.style.background = GROUPS[i].color;
+      row.style.color = GROUPS[i].textColor;
+      row.innerHTML = '<div class="solved-label">' + GROUPS[i].category + '</div><div class="solved-words">' + GROUPS[i].words.join(' · ') + '</div>';
+      document.getElementById('solved-area').appendChild(row);
+    }
+    render();
+    document.getElementById('btn-row').style.display = 'none';
+  }
+
+  document.getElementById('btn-shuffle').addEventListener('click', function() {
+    order = shuffle(order);
+    selected = [];
+    render();
+  });
+
+  document.getElementById('btn-deselect').addEventListener('click', function() {
+    selected = [];
+    render();
+  });
+
+  document.getElementById('btn-submit').addEventListener('click', checkSubmit);
+
+  render();
+</script>
+</body>
+</html>
